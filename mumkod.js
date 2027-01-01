@@ -1,3 +1,7 @@
 // Mumları küçük yazar ve geri açar: kuruş hassasiyetinde tam sayı farkları
 export function yazM(m) { let mn = Infinity; for (const x of m.l) if (x > 0 && x < mn) mn = x; const d = Math.min(9, Math.max(2, 3 - Math.floor(Math.log10(mn)))), k = 10 ** d, R = (a) => Array.from(a, (x) => Math.round(x * k)), D = (a) => a.map((x, i) => (i ? x - a[i - 1] : x)), c = R(m.c), o = R(m.o), h = R(m.h), l = R(m.l); return { d, g: D(Array.from(m.g)), c: D(c), o: o.map((x, i) => x - (i ? c[i - 1] : c[i])), h: h.map((x, i) => x - Math.max(o[i], c[i])), l: l.map((x, i) => Math.min(o[i], c[i]) - x) }; }
 export function acM(q) { const k = 10 ** q.d, T = (a) => { let s = 0; return a.map((x) => (s += x)); }, g = T(q.g), c = T(q.c), o = q.o.map((x, i) => x + (i ? c[i - 1] : c[i])); return { g, o: o.map((x) => x / k), h: q.h.map((x, i) => (Math.max(o[i], c[i]) + x) / k), l: q.l.map((x, i) => (Math.min(o[i], c[i]) - x) / k), c: c.map((x) => x / k) }; }
+// Geçmiş bir kez yüklenir (taban); sonraki günler az sayıda ortak dosyada durur
+export const DILIM = 64, SDILIM = 16, dilimNo = (id, n) => { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h % n; };
+export const ekle = (a, b) => (!a ? b : !b ? a : Object.fromEntries(['g', 'o', 'h', 'l', 'c'].map((k) => [k, a[k].concat(b[k])])));
+export const kes = (m, f) => { const o = { g: [], o: [], h: [], l: [], c: [] }; for (let i = 0; i < m.g.length; i++) if (f(m.g[i])) for (const k in o) o[k].push(m[k][i]); return o; };
